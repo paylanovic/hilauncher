@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HiLauncher</string>
+    <string name="accessibility_label">HiLauncher TV Kontrolü</string>
+    <string name="accessibility_description">Tek tuşla TV\'yi uyutmak ve güç menüsünü açmak için kullanılır. Hiçbir ekran verisi okumaz.</string>
+    <string name="device_admin_label">HiLauncher Uyku Kontrolü</string>
+
+    <string name="section_favorites">Favoriler</string>
+    <string name="section_watch_next">İzlemeye Devam Et</string>
+    <string name="btn_clean_label">Temizle</string>
+    <string name="btn_settings_label">Ayarlar</string>
+    <string name="btn_power_label">Kapat</string>
+    <string name="btn_filter_sources">Kaynaklar</string>
+    <string name="all_apps_tile">Uygulamalar</string>
+
+    <string name="watch_next_empty_title">Henüz devam eden bir içerik yok</string>
+    <string name="watch_next_empty_subtitle">Desteklenen bir uygulamada video başlattığında burada görünür • Kaynakları seçmek için tıkla</string>
+    <string name="watch_next_no_permission">İzlemeye Devam Et için TV Listesi izni gerekiyor</string>
+
+    <string name="dialog_all_apps_title">Tüm Uygulamalar</string>
+    <string name="dialog_all_apps_hint">Açmak için OK • Seçenekler (Favori, Ayarlar, Zorla Durdur, Sil) için OK\'a uzun bas</string>
+    <string name="dialog_settings_title">HiLauncher Ayarları</string>
+    <string name="dialog_sources_title">İzlemeye Devam Et Kaynakları</string>
+    <string name="dialog_sources_hint">Satırda görünmesini istediğin uygulamaları aç veya kapat</string>
+</resources>

@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_deep"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- High-resolution Dark Indie Chill Wallpaper (1:1 1080p nodpi, low RAM) -->
+    <ImageView
+        android:id="@+id/ivWallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_wallpaper_indie" />
+
+    <!-- Subtle editorial vignette so clock, bento, and glass dock pop cleanly -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_wallpaper_scrim" />
+
+    <!-- UPPER STAGE: Left Editorial Clock + Right Asymmetric Bento -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:paddingStart="54dp"
+        android:paddingTop="44dp"
+        android:paddingEnd="54dp"
+        android:paddingBottom="108dp">
+
+        <!-- LEFT: Calm Living-Room Clock & Dynamic Subtle Meta -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="36dp">
+
+            <TextClock
+                android:id="@+id/tvClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-thin"
+                android:format12Hour="HH:mm"
+                android:format24Hour="HH:mm"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.03"
+                android:textColor="@color/text_primary"
+                android:textSize="74sp" />
+
+            <TextClock
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif-light"
+                android:format12Hour="EEEE, d MMMM"
+                android:format24Hour="EEEE, d MMMM"
+                android:letterSpacing="0.01"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvAmbientMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif"
+                android:maxLines="2"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- RIGHT: Exact 16:9 Asymmetric 3-Card Bento (384x216 + 2x 186x105) -->
+        <LinearLayout
+            android:layout_width="384dp"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <!-- Bento Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-light"
+                    android:letterSpacing="0.02"
+                    android:text="@string/section_watch_next"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <FrameLayout
+                    android:id="@+id/btnWatchNextSources"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/glass_dock_util_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:nextFocusDown="@+id/bentoCard0">
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/btn_filter_sources"
+                        android:src="@drawable/ic_filter" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Bento Container (Exact 16:9: 216dp hero + 12dp gap + 105dp bottom row = 333dp) -->
+            <FrameLayout
+                android:layout_width="384dp"
+                android:layout_height="333dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <LinearLayout
+                    android:id="@+id/bentoGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical">
+
+                    <!-- BENTO HERO CARD (Exact 16:9 -> 384x216dp, zero crop) -->
+                    <FrameLayout
+                        android:id="@+id/bentoCard0"
+                        android:layout_width="match_parent"
+                        android:layout_height="216dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/glass_bento_card_bg"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:nextFocusDown="@+id/bentoCard1"
+                        android:nextFocusUp="@+id/btnWatchNextSources"
+                        android:padding="1.5dp">
+
+                        <ImageView
+                            android:id="@+id/ivBentoPoster0"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop" />
+
+                        <LinearLayout
+                            android:id="@+id/bentoFallback0"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:background="@drawable/glass_poster_scrim"
+                            android:orientation="vertical"
+                            android:paddingStart="14dp"
+                            android:paddingTop="22dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="16dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:id="@+id/tvBentoTitle0"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="sans-serif-medium"
+                                android:maxLines="1"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tvBentoSub0"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:id="@+id/bentoTrack0"
+                            android:layout_width="match_parent"
+                            android:layout_height="2.5dp"
+                            android:layout_gravity="bottom"
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="14dp"
+                            android:layout_marginBottom="9dp"
+                            android:background="@color/progress_track"
+                            android:visibility="gone">
+
+                            <View
+                                android:id="@+id/bentoFill0"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:background="@color/progress_fill" />
+                        </FrameLayout>
+                    </FrameLayout>
+
+                    <!-- BENTO BOTTOM ROW (2 Side-by-Side Exact 16:9 Cards -> 186x105dp each) -->
+                    <LinearLayout
+                        android:id="@+id/bentoRightStack"
+                        android:layout_width="match_parent"
+                        android:layout_height="105dp"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:orientation="horizontal">
+
+                        <!-- BENTO CARD 1 (Bottom-Left) -->
+                        <FrameLayout
+                            android:id="@+id/bentoCard1"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="12dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_bento_card_bg"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:nextFocusDown="@+id/rvFavorites"
+                            android:nextFocusRight="@+id/bentoCard2"
+                            android:nextFocusUp="@+id/bentoCard0"
+                            android:padding="1.5dp">
+
+                            <ImageView
+                                android:id="@+id/ivBentoPoster1"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop" />
+
+                            <LinearLayout
+                                android:id="@+id/bentoFallback1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom"
+                                android:background="@drawable/glass_poster_scrim"
+                                android:orientation="vertical"
+                                android:paddingStart="12dp"
+                                android:paddingTop="14dp"
+                                android:paddingEnd="12dp"
+                                android:paddingBottom="14dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:id="@+id/tvBentoTitle1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:maxLines="1"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvBentoSub1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:id="@+id/bentoTrack1"
+                                android:layout_width="match_parent"
+                                android:layout_height="2.5dp"
+                                android:layout_gravity="bottom"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/progress_track"
+                                android:visibility="gone">
+
+                                <View
+                                    android:id="@+id/bentoFill1"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/progress_fill" />
+                            </FrameLayout>
+                        </FrameLayout>
+
+                        <!-- BENTO CARD 2 (Bottom-Right) -->
+                        <FrameLayout
+                            android:id="@+id/bentoCard2"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/glass_bento_card_bg"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:nextFocusDown="@+id/rvFavorites"
+                            android:nextFocusLeft="@+id/bentoCard1"
+                            android:nextFocusUp="@+id/bentoCard0"
+                            android:padding="1.5dp">
+
+                            <ImageView
+                                android:id="@+id/ivBentoPoster2"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:scaleType="centerCrop" />
+
+                            <LinearLayout
+                                android:id="@+id/bentoFallback2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="bottom"
+                                android:background="@drawable/glass_poster_scrim"
+                                android:orientation="vertical"
+                                android:paddingStart="12dp"
+                                android:paddingTop="14dp"
+                                android:paddingEnd="12dp"
+                                android:paddingBottom="14dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:id="@+id/tvBentoTitle2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:maxLines="1"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvBentoSub2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+
+                            <FrameLayout
+                                android:id="@+id/bentoTrack2"
+                                android:layout_width="match_parent"
+                                android:layout_height="2.5dp"
+                                android:layout_gravity="bottom"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:layout_marginBottom="8dp"
+                                android:background="@color/progress_track"
+                                android:visibility="gone">
+
+                                <View
+                                    android:id="@+id/bentoFill2"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:background="@color/progress_fill" />
+                            </FrameLayout>
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Calm Glass Empty State -->
+                <LinearLayout
+                    android:id="@+id/watchNextEmptyCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/glass_bento_card_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:nextFocusDown="@+id/rvFavorites"
+                    android:nextFocusUp="@+id/btnWatchNextSources"
+                    android:orientation="vertical"
+                    android:padding="28dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvWatchNextEmptyTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/watch_next_empty_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tvWatchNextEmptySubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center"
+                        android:text="@string/watch_next_empty_subtitle"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FLOATING BOTTOM LIQUID GLASS DOCK (Concept 02 Signature) -->
+    <LinearLayout
+        android:id="@+id/dockContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="26dp"
+        android:background="@drawable/glass_dock_bg"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp">
+
+        <!-- Compact Squircle Favorite Apps + All Apps -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFavorites"
+            android:layout_width="wrap_content"
+            android:layout_height="52dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:descendantFocusability="afterDescendants"
+            android:overScrollMode="never" />
+
+        <!-- Hairline Vertical Glass Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="10dp"
+            android:background="#2EFFFFFF" />
+
+        <!-- Precision Utility Controls inside the Dock -->
+        <FrameLayout
+            android:id="@+id/btnSpeedTest"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/glass_dock_util_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusRight="@+id/btnClean"
+            android:nextFocusUp="@+id/bentoCard0">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:contentDescription="Hız ve Ping Testi"
+                android:src="@drawable/ic_speed" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnClean"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/glass_dock_util_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusLeft="@+id/btnSpeedTest"
+            android:nextFocusRight="@+id/btnSettings"
+            android:nextFocusUp="@+id/bentoCard0">
+
+            <com.hilauncher.tv.ui.RamGaugeView
+                android:id="@+id/ramGauge"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnSettings"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/glass_dock_util_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusLeft="@+id/btnClean"
+            android:nextFocusRight="@+id/btnPower"
+            android:nextFocusUp="@+id/bentoCard2">
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/btn_settings_label"
+                android:src="@drawable/ic_settings" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/btnPower"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/glass_pill_power_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusLeft="@+id/btnSettings"
+            android:nextFocusUp="@+id/bentoCard2">
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/btn_power_label"
+                android:src="@drawable/ic_power" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Floating Liquid Glass Toast Pill (Suspended cleanly above the Dock) -->
+    <TextView
+        android:id="@+id/tvGlassToast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="102dp"
+        android:alpha="0"
+        android:background="@drawable/glass_toast_bg"
+        android:elevation="16dp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="20dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="9dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+</FrameLayout>

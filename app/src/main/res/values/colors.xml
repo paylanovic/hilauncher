@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm Obsidian Living-Room Palette (Concept 02) -->
+    <color name="bg_deep">#0A0C10</color>
+    <color name="bg_mid">#12151C</color>
+    <color name="bg_accent_teal">#1B1917</color>
+
+    <!-- Liquid Glass Surfaces -->
+    <color name="glass_fill_idle">#14FFFFFF</color>
+    <color name="glass_fill_focused">#2EFFFFFF</color>
+    <color name="glass_fill_dark">#B80B0D12</color>
+    <color name="glass_fill_modal">#ED10131A</color>
+    <color name="glass_stroke_idle">#24FFFFFF</color>
+    <color name="glass_stroke_focused">#CCFFFFFF</color>
+    <color name="glass_power_focused">#59FB7185</color>
+    <color name="glass_power_stroke">#D9FDA4AF</color>
+    <color name="glass_clean_focused">#4D6EE7B7</color>
+    <color name="glass_clean_stroke">#CCA7F3D0</color>
+
+    <!-- Refined Warm Typography -->
+    <color name="text_primary">#F2EFE9</color>
+    <color name="text_secondary">#9E9A92</color>
+    <color name="text_muted">#686560</color>
+
+    <!-- Accents -->
+    <color name="accent_glow">#E6D5B8</color>
+    <color name="accent_mint">#6EE7B7</color>
+    <color name="accent_coral">#FB7185</color>
+    <color name="progress_track">#38FFFFFF</color>
+    <color name="progress_fill">#EFE9DC</color>
+</resources>

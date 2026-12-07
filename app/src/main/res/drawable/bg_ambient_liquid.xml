@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base deep warm obsidian-slate canvas -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#0C0E13"
+                android:centerColor="#10131A"
+                android:endColor="#090B0F"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Subtle warm living-room amber diffusion behind the bottom-left dock -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.28"
+                android:centerY="0.88"
+                android:gradientRadius="420dp"
+                android:startColor="#26C68B59"
+                android:centerColor="#1069462C"
+                android:endColor="#00000000"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- Soft cool slate depth at upper-right behind Bento -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.78"
+                android:centerY="0.24"
+                android:gradientRadius="460dp"
+                android:startColor="#1A64748B"
+                android:centerColor="#081E293B"
+                android:endColor="#00000000"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

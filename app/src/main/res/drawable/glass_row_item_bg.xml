@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Apple tvOS / visionOS signature crisp frosted-white focus pill -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#F0F2EFE9" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <!-- Calm borderless idle state — zero box-inside-box clutter -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0CFFFFFF" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</selector>

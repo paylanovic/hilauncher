@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep warm obsidian living-room banner -->
+    <path
+        android:fillColor="#0C0E13"
+        android:pathData="M0,0h320v180H0z" />
+    <!-- Soft misty mountain silhouette -->
+    <path
+        android:fillColor="#151A24"
+        android:pathData="M0,126 Q90,94 176,118 T320,104 L320,180 L0,180 Z" />
+    <!-- Warm amber reflection glow -->
+    <path
+        android:fillColor="#D4A373"
+        android:fillAlpha="0.20"
+        android:pathData="M160,36 a54,54 0 1,0 0,108 a54,54 0 1,0 0,-108 z" />
+    <!-- Frosted glass emblem circle -->
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M160,46 a44,44 0 1,0 0,88 a44,44 0 1,0 0,-88 z"
+        android:strokeColor="#48FFFFFF"
+        android:strokeWidth="1.5" />
+    <!-- Minimalist "hi" monogram -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M140,68 L140,112 M140,91 C140,81 160,81 160,91 L160,112"
+        android:strokeColor="#F2EFE9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.6" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M177,86 L177,112"
+        android:strokeColor="#F2EFE9"
+        android:strokeLineCap="round"
+        android:strokeWidth="5.6" />
+    <path
+        android:fillColor="#E6C07B"
+        android:pathData="M177,69.5 a3.8,3.8 0 1,0 0,7.6 a3.8,3.8 0 1,0 0,-7.6 z" />
+</vector>

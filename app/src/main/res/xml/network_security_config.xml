@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow cleartext HTTP exclusively for speedtest dummy payload to avoid ARMv7 TLS CPU bottleneck -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">speed.cloudflare.com</domain>
+        <domain includeSubdomains="false">proof.ovh.net</domain>
+    </domain-config>
+</network-security-config>
